@@ -40,7 +40,7 @@ function HomeHero() {
             </a>
 
             <a
-              href="/available-food#food-search"
+              href="/food#food-search"
               className="inline-block rounded-full border-2 border-white px-6.5 py-3 font-bold text-white transition hover:-translate-y-0.5 hover:bg-white hover:text-brand"
             >
               Find Food Near You
