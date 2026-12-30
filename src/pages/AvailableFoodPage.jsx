@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import foodCoverImage from "../assets/available-food-page-cover-image.jpg";
 import FoodCard from "../components/FoodCard.jsx";
 import SiteFooter from "../components/SiteFooter.jsx";
@@ -102,6 +102,7 @@ const sampleFood = [
 
 function AvailableFoodPage() {
   const [posts] = useState(loadPosts);
+  const searchSectionRef = useRef(null);
 
   const [filters, setFilters] = useState({
     search: "",
@@ -110,6 +111,20 @@ function AvailableFoodPage() {
     expiry: "",
     sort: "newest",
   });
+
+  // Scroll to search section when arriving from the homepage
+  useEffect(() => {
+    if (window.location.hash === "#food-search") {
+      const timer = setTimeout(() => {
+        searchSectionRef.current?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      }, 300);
+
+      return () => clearTimeout(timer);
+    }
+  }, []);
 
   const allFood = [...posts, ...sampleFood];
 
@@ -283,13 +298,19 @@ function AvailableFoodPage() {
             </div>
 
             {/* Search and Filters Component */}
-            <FoodSearchFilters
-              filters={filters}
-              onFilterChange={setFilters}
-              locations={locations}
-              categories={categories}
-              resultCount={sortedFood.length}
-            />
+            <div
+              ref={searchSectionRef}
+              id="food-search"
+              className="scroll-mt-24"
+            >
+              <FoodSearchFilters
+                filters={filters}
+                onFilterChange={setFilters}
+                locations={locations}
+                categories={categories}
+                resultCount={sortedFood.length}
+              />
+            </div>
 
             {/* Demo Notice */}
             <div className="mt-6 rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-800">
