@@ -114,16 +114,16 @@ function AvailableFoodPage() {
 
   // Scroll to search section when arriving from the homepage
   useEffect(() => {
-    if (window.location.hash === "#food-search") {
-      const timer = setTimeout(() => {
-        searchSectionRef.current?.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
-      }, 300);
+    if (window.location.hash !== "#food-search") return;
 
-      return () => clearTimeout(timer);
-    }
+    const timer = setTimeout(() => {
+      searchSectionRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }, 500);
+
+    return () => clearTimeout(timer);
   }, []);
 
   const allFood = [...posts, ...sampleFood];
